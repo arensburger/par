@@ -4,51 +4,53 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Peter's Home Page</title>
-  <style> 
-    th:nth-child(odd),td:nth-child(odd) {
-      background-color: #fec44f;
-    }
-    th:nth-child(even),td:nth-child(even) {
-      background-color: #fff7bc;
-    }
-    </style>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0 auto; padding: 12px; max-width: 900px; font-family: system-ui, sans-serif; line-height: 1.35; }
+    .columns { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    h2 { margin: 0 0 8px; font-size: 1.2rem; }
+    ul { list-style: none; margin: 0; padding: 0; }
+    li { margin-bottom: 8px; }
+    li a, li span { display: block; min-height: 48px; padding: 13px 14px; border-radius: 10px; color: #222; overflow-wrap: anywhere; }
+    li a { background: var(--link); font-weight: 600; text-decoration: none; }
+    li a::after { content: " \2197"; }
+    li a:active { filter: brightness(0.9); }
+    li span { background: var(--plain); }
+    .daily { --link: #9ecae1; --plain: #e3f0f9; }
+    .monthly { --link: #fdb863; --plain: #feeedb; }
+    img, iframe { display: block; max-width: 100%; margin-top: 16px; }
+    img { height: auto; }
+    iframe { width: 100%; border: 1px solid #ddd; border-radius: 10px; }
+  </style>
 </head>
 <body>
-  <table style="width:100%">
-    <tr>
-      <td><b>Daily</b></td>
-      <td><b>Monthly</b></td>
-    </tr>
-    <tr>
-      <td>Update Homebank</td>
-      <td>Email Henry and Anna credit card statement</td>
-    </tr>
-    <tr>
-      <td><a href="https://www.theguardian.com/us-news/series/guardian-us-briefing " target="_blank">Guardian First Thing</a></td>
-      <td>Submit metrolink receipts to<a href="https://app.smartsheet.com/b/form/c78c41babdda4231abc2ef2ec95fa898"> CPP Rideshare</a>, my id is 009803430</td>
-    </tr>
-    <tr>
-      <td><a href="https://www.nytimes.com/series/us-morning-briefing" target="_blank">NYT Morning News</a></td>
-      <td><a href="https://connect.sco.ca.gov/" target="_blank">Download</a> my paystub</td>
-    </tr>
-    <tr>
-      <td><a href="https://www.nytimes.com/spotlight/california-news" target="_blank">NYT California</a></td>
-      <td>Fill amounts and post scheduled transactions on Homebank for the next month</td>
-    </tr>
-    <tr>
-      <td><a href="https://feedly.com/i/my/me" target="_blank">RSS Feeds</a></td>
-      <td>Check on <a href="https://1drv.ms/x/c/c1b6a6f76081aef0/IQBaU1vzKR1ESqMB8sh5lIKoAUpJ1DB12YH-fPGDa_J86AY?e=5ft5ja" target="_blank">recurring expenses</a></td>
-
-    </tr>
-    <tr>
-      <td><a href="https://1drv.ms/x/c/c1b6a6f76081aef0/IQDBs-W8XtJ8RZ1BSiEQJ2DEAYcwsPzr-DeSh1iehMW_Du4?e=S8Joc0" target="_blank">stocks spreadsheet</a></td>
-      <td>Check and update tax spreadsheet GoogleDrive/Money/Taxes/Estimate of taxes.ods</td>
-    </tr>
-  </table>
+  <div class="columns">
+    <section class="daily">
+      <h2>Daily</h2>
+      <ul>
+      <li><span>Update Homebank</span></li>
+      <li><a href="https://www.theguardian.com/us-news/series/guardian-us-briefing" target="_blank" rel="noopener">Guardian First Thing</a></li>
+      <li><a href="https://www.nytimes.com/series/us-morning-briefing" target="_blank" rel="noopener">NYT Morning News</a></li>
+      <li><a href="https://www.nytimes.com/spotlight/california-news" target="_blank" rel="noopener">NYT California</a></li>
+      <li><a href="https://feedly.com/i/my/me" target="_blank" rel="noopener">RSS Feeds</a></li>
+      </ul>
+    </section>
+    <section class="monthly">
+      <h2>Monthly</h2>
+      <ul>
+      <li><span>Email Henry and Anna credit card statement</span></li>
+      <li><a href="https://app.smartsheet.com/b/form/c78c41babdda4231abc2ef2ec95fa898" target="_blank" rel="noopener">Submit Metrolink receipts to CPP Rideshare</a></li>
+      <li><a href="https://connect.sco.ca.gov/" target="_blank" rel="noopener">Download my paystub</a></li>
+      <li><span>Fill amounts and post next month’s scheduled transactions on Homebank</span></li>
+      <li><span>Check recurring expenses<br><small>OneDrive/Recurring expenses.xlsx</small></span></li>
+      <li><span>Check and update tax spreadsheet<br><small>GoogleDrive/Money/Taxes/Estimate of taxes.ods</small></span></li>
+      </ul>
+    </section>
+  </div>
 
   <img src="./photos/slide.png" alt="term slide image" width="800" height="451">
-  <iframe src="./agenda.html" width="550" height="300"></iframe>
-  <iframe src="./last_backups.html" width ="600" height="400"></iframe>
-  <iframe src="./investments.html" width ="620" height="580"></iframe>
+  <iframe src="./agenda.html" title="Agenda" height="300"></iframe>
+  <iframe src="./last_backups.html" title="Last backups" height="400"></iframe>
+  <iframe src="./investments.html" title="Investments" height="580"></iframe>
 </body>
 </html>
